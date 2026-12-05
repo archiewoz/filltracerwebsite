@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FILL TRACER: the first fully integrated support network for prop firms</title>
+<meta name="description" content="FILL TRACER is an AI support agent for prop firms. It checks your CRM, trading platform and Rithmic to diagnose trader issues in seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000000}
+a{color:#ffffff}a:hover{color:#d4d4d8}
+h1,h2,h3,p{margin:0}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+details[open] .pm{transform:rotate(45deg)}
+.btnw:hover{background:#e4e4e7 !important}.btnp:hover{background:#FF5AAA !important}.btng:hover{border-color:#ffffff !important}
+.cmp-row{display:grid;grid-template-columns:1.6fr 1fr 1.1fr}
+@media (max-width: 760px){.nlab{display:none !important}.hero-copy{right:0 !important;max-width:none !important;padding:0 24px 40px !important;align-items:center !important;text-align:center !important;gap:16px !important}.hero-cta{justify-content:center;flex-direction:column}}
+@media (max-width: 720px){.vf-cols{gap:12px !important}.vf-fork{margin:0 calc(25% - 3px) !important}.vf-step{flex-direction:column;gap:8px !important;padding:12px !important}.vf-t{font-size:14px !important}.vf-d{font-size:12.5px !important}.vf-h{font-size:17px !important}.vf-end{padding:14px !important}.vf-q{font-size:15px !important}}
+@media (max-width: 720px){.sec.vis{padding-top:88px !important;padding-bottom:88px !important}.demo{height:600px !important}.cmp-row{grid-template-columns:1.25fr 0.9fr 1fr}.cmp-row>div{padding:14px 12px !important;font-size:13.5px !important}.navlinks{display:none !important}.sec{padding-top:72px !important;padding-bottom:72px !important}.cta-band{padding:36px 24px !important}.wn{display:none}.dg-wide{display:none !important}.dg-tall{display:block !important}.hero{height:720px !important}.badge{display:none !important}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #ffffff; background: #000000; min-width: 0">
+
+<section id="top" class="hero" style="position: relative; height: 840px; overflow: hidden; background: #000000">
+<canvas id="ft-cv" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block"></canvas>
+<header style="position: relative; z-index: 2; padding: 24px; display: flex; align-items: center; gap: 16px 32px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto">
+<svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M1 20 L9 8 L15 15 L24 2 L33 20" fill="none" stroke="#FF2E93" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="24" cy="2.5" r="2.2" fill="#FF2E93"></circle></svg>
+<span style="font-weight: 600; font-size: 21px; letter-spacing: 0.04em; color: #FF2E93">FILL TRACER</span>
+<span class="wn" style="font: 400 11px 'JetBrains Mono', monospace; color: #8A8A93; border: 1px solid #2A2A2E; border-radius: 99px; padding: 3px 8px">working name</span>
+</a>
+<nav class="navlinks" aria-label="Main" style="display: flex; gap: 28px; font-size: 15px">
+<a href="#flow" style="text-decoration: none; color: #C4C4CC">The flow</a>
+<a href="#how" style="text-decoration: none; color: #C4C4CC">How it works</a>
+<a href="#offer" style="text-decoration: none; color: #C4C4CC">Beta access</a>
+<a href="#faq" style="text-decoration: none; color: #C4C4CC">FAQ</a>
+</nav>
+<span class="badge" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid #2A2A2E; background: #0B0B0CCC; border-radius: 99px; padding: 8px 14px 8px 8px; font-size: 14px; color: #C4C4CC"><span style="width: 22px; height: 22px; border-radius: 6px; background: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#000000" stroke-width="1.8"></path></svg></span>Integrated with <img src="assets/rithmic-logo.png" alt="Rithmic" height="24" style="display: block; height: 24px; width: auto"></span>
+</header>
+<div class="hero-copy" style="position: absolute; left: 0; bottom: 0; z-index: 2; max-width: 760px; padding: 0 48px 72px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 22px">
+<h1 style="font-weight: 500; font-size: clamp(40px, 4.9vw, 70px); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance">The first fully integrated support network <span style="color: #8A8A93">for prop firms.</span></h1>
+<p style="font-weight: 500; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.35; letter-spacing: -0.02em; color: #A1A1AA; text-wrap: balance">Resolve tickets in <span style="color: #FF2E93">seconds</span>, not hours.</p>
+<div class="hero-cta" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 4px">
+<a class="btnw" href="#demo" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px; border-radius: 6px; background: #ffffff; color: #000000; font-weight: 500; font-size: 18px; text-decoration: none">Book a free demo<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6" fill="none" stroke="#000000" stroke-width="1.6"></path></svg></a>
+<a href="#wired" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 400 12px 'JetBrains Mono', monospace; letter-spacing: 0.3em; color: #8A8A93">SCROLL<svg width="12" height="16" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15M1 10l6 6 6-6" fill="none" stroke="#8A8A93" stroke-width="1.4"></path></svg></a>
+</div>
+</div>
+</section>
+
+<section id="wired" class="sec vis" style="position: relative; padding: 140px 24px 140px; border-top: 1px solid #1A1A1D; overflow: hidden">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 64px">
+<div id="ft-vis" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 44px">
+<span style="font: 400 13px 'JetBrains Mono', monospace; letter-spacing: 0.25em; color: #71717A">WHY FILL TRACER</span>
+<h2 aria-label="Every prop firm has a support bot. None of them come close to this." style="font-weight: 500; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.04; letter-spacing: -0.05em"><span aria-hidden="true"><span style="display: block; text-wrap: balance"><span class="fw" style="color: #46464A">Every</span> <span class="fw" style="color: #46464A">prop</span> <span class="fw" style="color: #46464A">firm</span> <span class="fw" style="color: #46464A">has</span> <span class="fw" style="color: #46464A">a</span> <span class="fw" style="color: #46464A">support</span> <span class="fw" style="color: #46464A">bot.</span></span><span style="display: block; text-wrap: balance"><span class="fw" style="color: #46464A">None</span> <span class="fw" style="color: #46464A">of</span> <span class="fw" style="color: #46464A">them</span> <span class="fw" style="color: #46464A">come</span> <span class="fw" style="color: #46464A">close</span> <span class="fw" style="color: #46464A">to</span> <span class="fw" data-pink="1" style="color: #46464A">this.</span></span></span></h2>
+<p style="max-width: 30em; font-weight: 500; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.35; letter-spacing: -0.02em; color: #46464A; text-wrap: balance" aria-label="Watch the same ticket twice. First the FAQ bot most firms use today, then FILL TRACER working through your CRM, platform and Rithmic like your best agent would."><span aria-hidden="true"><span class="fw" style="color: #46464A">Watch</span> <span class="fw" style="color: #46464A">the</span> <span class="fw" style="color: #46464A">same</span> <span class="fw" style="color: #46464A">ticket</span> <span class="fw" style="color: #46464A">twice.</span> <span class="fw" style="color: #46464A">First</span> <span class="fw" style="color: #46464A">the</span> <span class="fw" style="color: #46464A">FAQ</span> <span class="fw" style="color: #46464A">bot</span> <span class="fw" style="color: #46464A">most</span> <span class="fw" style="color: #46464A">firms</span> <span class="fw" style="color: #46464A">use</span> <span class="fw" style="color: #46464A">today,</span> <span class="fw" style="color: #46464A">then</span> <span class="fw" style="color: #46464A">FILL</span> <span class="fw" style="color: #46464A">TRACER</span> <span class="fw" style="color: #46464A">working</span> <span class="fw" style="color: #46464A">through</span> <span class="fw" style="color: #46464A">your</span> <span class="fw" style="color: #46464A">CRM,</span> <span class="fw" style="color: #46464A">platform</span> <span class="fw" style="color: #46464A">and</span> <span class="fw" style="color: #46464A">Rithmic</span> <span class="fw" style="color: #46464A">like</span> <span class="fw" style="color: #46464A">your</span> <span class="fw" style="color: #46464A">best</span> <span class="fw" style="color: #46464A">agent</span> <span class="fw" style="color: #46464A">would.</span></span></p>
+</div>
+<div id="ft-demo" class="demo" role="img" aria-label="Two flows. First, a typical FAQ bot: a trader asks why their account was closed, the bot only finds an FAQ article, gives a generic answer, and escalates to a human, costing staff time and a one to two day wait. Second, FILL TRACER: it checks the CRM, the trading platform, Rithmic order history and connection log, and the rulebook, finds the trader cancelled their own stop, and replies with evidence in seconds, with no human needed." style="flex: 1 1 520px; min-width: 0; height: 720px; border: 1px solid #26262A; border-radius: 18px; background: #070708; display: flex; flex-direction: column; overflow: hidden"><div style="flex: 0 0 auto; display: flex; border-bottom: 1px solid #1F1F22"><button type="button" data-tab="A" style="all: unset; cursor: pointer; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 0"><span data-k="tA" style="display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 500; color: #71717A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px">01</span>Your current bot</span><span style="display: block; height: 2px; background: #1F1F22; margin: 0 -16px"><span data-k="pA" style="display: block; height: 2px; width: 0; background: #ffffff"></span></span></button><button type="button" data-tab="B" style="all: unset; cursor: pointer; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 0"><span data-k="tB" style="display: flex; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 500; color: #71717A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px">02</span>With FILL TRACER</span><span style="display: block; height: 2px; background: #1F1F22; margin: 0 -16px"><span data-k="pB" style="display: block; height: 2px; width: 0; background: #ffffff"></span></span></button></div><div data-k="body" aria-hidden="true" style="position: relative; flex: 1 1 auto; min-height: 0"><div data-k="A" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 0; padding: 14px 18px 18px; overflow: hidden"><div style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #8A8A93"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 99px; background: #3B82F6"></span>TRADER</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 99px; background: #71717A"></span>FAQ BOT</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 99px; background: #F87171"></span>COST TO YOU</span></div><div style="height: 10px; flex: 0 0 auto"></div><div data-k="a1" class="dz" style="align-self: flex-end; max-width: 86%"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #8A8A93; text-align: right; margin-bottom: 6px">TRADER · JAMES M.</div><div style="background: #3B82F6; color: #ffffff; border-radius: 16px 16px 4px 16px; padding: 12px 16px; font-size: 15px; line-height: 1.45"><span data-k="a1t"></span><span data-k="a1k" style="display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: -2px; background: #ffffff"></span></div></div><div data-k="af" class="dz" style="align-self: stretch"><div style="display: flex; flex-direction: column; gap: 10px; border: 1px solid #27272A; border-left: 3px solid #52525B; border-radius: 14px; padding: 12px 14px; background: #0B0B0C"><div data-k="afs" class="dz" style="position: relative; display: flex; gap: 12px; align-items: flex-start; padding-bottom: 6px"><span style="flex: 0 0 28px; width: 28px; height: 28px; border-radius: 8px; background: #18181B; border: 1px solid #3F3F46; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #A1A1AA">?</span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-top: 4px"><span style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #ffffff">Searching the FAQ for “daily loss limit”<span data-k="afsi" data-col="#A1A1AA" style="margin-left: auto; flex: 0 0 14px; width: 14px; height: 14px; border-radius: 99px; border: 1.5px solid #3F3F46; border-top-color: #A1A1AA; display: flex; align-items: center; justify-content: center"><svg data-k="afsic" width="8" height="8" viewBox="0 0 12 12" aria-hidden="true" style="opacity: 0"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#000000" stroke-width="2.4"></path></svg></span></span><span data-k="afsd" class="dz" style="font-size: 13px; line-height: 1.45; color: #A1A1AA">Found 1 article: “Daily loss rules” · can’t see the account</span></div></div></div></div><div data-k="a2" class="dz" style="align-self: flex-start; max-width: 92%"><div style="display: flex; gap: 10px; align-items: flex-end"><span style="flex: 0 0 26px; width: 26px; height: 26px; border-radius: 8px; background: #27272A; border: 1px solid #3F3F46; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #A1A1AA">BOT</span><div style="background: #27272A; color: #D4D4D8; border-radius: 16px 16px 16px 4px; padding: 12px 16px; font-size: 14.5px; line-height: 1.5"><span data-k="a2t"></span></div></div></div><div data-k="a3" class="dz" style="align-self: flex-end; max-width: 86%"><div style="background: #3B82F6; color: #ffffff; border-radius: 16px 16px 4px 16px; padding: 12px 16px; font-size: 15px; line-height: 1.45"><span data-k="a3t"></span><span data-k="a3k" style="display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: -2px; background: #ffffff"></span></div></div><div data-k="a4" class="dz" style="align-self: flex-start; max-width: 92%"><div style="display: flex; gap: 10px; align-items: flex-end"><span style="flex: 0 0 26px; width: 26px; height: 26px; border-radius: 8px; background: #27272A; border: 1px solid #3F3F46; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #A1A1AA">BOT</span><div style="background: #27272A; color: #D4D4D8; border-radius: 16px 16px 16px 4px; padding: 12px 16px; font-size: 14.5px; line-height: 1.5"><span data-k="a4t"></span></div></div></div><div data-k="ax" class="dz" style="align-self: stretch"><div style="display: flex; flex-direction: column; gap: 8px; border: 1px solid #5B2323; background: #1A0B0B; border-radius: 14px; padding: 14px 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #F87171">✕ ESCALATED TO A HUMAN</span><span style="font-size: 14px; line-height: 1.5; color: #F4F4F5">Your team now digs through the CRM, the platform and Rithmic by hand. The trader waits 1 to 2 days and gets angrier.</span><span style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; color: #F87171; border: 1px solid #5B2323; border-radius: 99px; padding: 4px 10px">~45 MIN OF STAFF TIME</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; color: #F87171; border: 1px solid #5B2323; border-radius: 99px; padding: 4px 10px">1–2 DAY WAIT</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.08em; color: #F87171; border: 1px solid #5B2323; border-radius: 99px; padding: 4px 10px">RISK OF A PUBLIC COMPLAINT</span></span></div></div><div data-k="ac" class="dz" style="align-self: stretch"><button type="button" data-tab="B" tabindex="-1" aria-label="Skip to With FILL TRACER" style="all: unset; cursor: pointer; display: flex; align-items: center; gap: 14px; width: 100%; box-sizing: border-box; background: #ffffff; color: #000000; border-radius: 14px; padding: 12px 12px 12px 16px"><span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #52525B">UP NEXT · 02 WITH FILL TRACER</span><span style="font-size: 15px; font-weight: 600; line-height: 1.3">Now watch FILL TRACER solve the same ticket</span></span><span data-k="acr" style="position: relative; flex: none; width: 38px; height: 38px; border-radius: 99px; background: #E4E4E7"><span data-k="acn" style="position: absolute; inset: 3px; border-radius: 99px; background: #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600">3</span></span></button></div></div><div data-k="B" style="position: absolute; inset: 0; display: none; flex-direction: column; justify-content: flex-start; padding: 14px 18px 18px; overflow: hidden"><div style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px 16px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #8A8A93"><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 99px; background: #3B82F6"></span>TRADER</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 99px; background: #ffffff"></span>FILL TRACER</span><span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 99px; background: #F5B84B"></span>BACKEND CHECKS</span></div><div style="height: 10px; flex: 0 0 auto"></div><div data-k="b1" class="dz" style="align-self: flex-end; max-width: 86%"><div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #8A8A93; text-align: right; margin-bottom: 6px">TRADER · JAMES M.</div><div style="background: #3B82F6; color: #ffffff; border-radius: 16px 16px 4px 16px; padding: 12px 16px; font-size: 15px; line-height: 1.45"><span data-k="b1t"></span><span data-k="b1k" style="display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: -2px; background: #ffffff"></span></div></div><div data-k="bw" class="dz" style="align-self: stretch"><div style="display: flex; flex-direction: column; gap: 12px; border: 1px solid #3A2F1A; border-left: 3px solid #F5B84B; border-radius: 14px; padding: 14px; background: #0E0C08"><span data-k="bwl" style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.15em; color: #F5B84B">DIAGNOSING, LIKE YOUR BEST AGENT WOULD…</span><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #8A8A93; margin-right: 4px">CONNECTED TO</span><span data-k="ncrm" style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid #27272A; border-radius: 99px; padding: 3px 10px 3px 3px; font-size: 12px; color: #A1A1AA"><span style="flex: 0 0 20px; width: 20px; height: 20px; border-radius: 8px; background: #18181B; border: 1px solid #3F3F46; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #ffffff">CRM</span><span class="nlab">CRM</span></span><span data-k="nplatform" style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid #27272A; border-radius: 99px; padding: 3px 10px 3px 3px; font-size: 12px; color: #A1A1AA"><span style="flex: 0 0 20px; width: 20px; height: 20px; border-radius: 8px; background: #18181B; border: 1px solid #3F3F46; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #ffffff"><svg width="15" height="13" viewBox="0 0 16 14" aria-hidden="true"><rect x="1" y="1" width="14" height="9" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1.4"/><path d="M5 13h6M8 10v3" stroke="#ffffff" stroke-width="1.4"/><path d="M3.5 7.5l2.5-2.5 2 1.5 3.5-3.5" fill="none" stroke="#ffffff" stroke-width="1.2"/></svg></span><span class="nlab">Platform</span></span><span data-k="nrithmic" style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid #27272A; border-radius: 99px; padding: 3px 10px 3px 3px; font-size: 12px; color: #A1A1AA"><span style="flex: 0 0 20px; width: 20px; height: 20px; border-radius: 8px; background: #000000; border: 1px solid #2A2A2E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #ffffff"><img src="assets/rithmic-mark.png" alt="" style="width: 12px; height: auto; display: block"></span><span class="nlab">Rithmic</span></span><span data-k="nrules" style="display: inline-flex; align-items: center; gap: 6px; border: 1px solid #27272A; border-radius: 99px; padding: 3px 10px 3px 3px; font-size: 12px; color: #A1A1AA"><span style="flex: 0 0 20px; width: 20px; height: 20px; border-radius: 8px; background: #18181B; border: 1px solid #3F3F46; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #ffffff"><svg width="13" height="14" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 2.5A1.5 1.5 0 0 1 3.5 1H12v12H3.5A1.5 1.5 0 0 0 2 14.5z M2 14.5A1.5 1.5 0 0 0 3.5 16H12" fill="none" stroke="#ffffff" stroke-width="1.3"/><path d="M5 5h4.5M5 7.5h4.5" stroke="#ffffff" stroke-width="1.2"/></svg></span><span class="nlab">Rulebook</span></span></div><div style="display: flex; flex-direction: column"><div data-k="k0" class="dz" style="position: relative; display: flex; gap: 12px; align-items: flex-start; padding-bottom: 6px"><span style="position: absolute; left: 13px; top: 32px; bottom: -6px; width: 2px; background: #1F1F22"><span data-k="k0l" style="display: block; width: 2px; height: 0; background: #F5B84B"></span></span><span style="flex: 0 0 28px; width: 28px; height: 28px; border-radius: 8px; background: #18181B; border: 1px solid #3F3F46; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #ffffff">CRM</span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-top: 4px"><span style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #ffffff">Looking up the trader in your CRM<span data-k="k0i" data-col="#F5B84B" style="margin-left: auto; flex: 0 0 14px; width: 14px; height: 14px; border-radius: 99px; border: 1.5px solid #3F3F46; border-top-color: #F5B84B; display: flex; align-items: center; justify-content: center"><svg data-k="k0ic" width="8" height="8" viewBox="0 0 12 12" aria-hidden="true" style="opacity: 0"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#000000" stroke-width="2.4"></path></svg></span></span><span data-k="k0d" class="dz" style="font-size: 13px; line-height: 1.45; color: #A1A1AA">James M. · 50K Evaluation · daily loss limit $1,100 · account closed 14:32:09 ET</span></div></div><div data-k="k1" class="dz" style="position: relative; display: flex; gap: 12px; align-items: flex-start; padding-bottom: 6px"><span style="position: absolute; left: 13px; top: 32px; bottom: -6px; width: 2px; background: #1F1F22"><span data-k="k1l" style="display: block; width: 2px; height: 0; background: #F5B84B"></span></span><span style="flex: 0 0 28px; width: 28px; height: 28px; border-radius: 8px; background: #18181B; border: 1px solid #3F3F46; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #ffffff"><svg width="15" height="13" viewBox="0 0 16 14" aria-hidden="true"><rect x="1" y="1" width="14" height="9" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1.4"/><path d="M5 13h6M8 10v3" stroke="#ffffff" stroke-width="1.4"/><path d="M3.5 7.5l2.5-2.5 2 1.5 3.5-3.5" fill="none" stroke="#ffffff" stroke-width="1.2"/></svg></span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-top: 4px"><span style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #ffffff">Pulling their activity from the trading platform<span data-k="k1i" data-col="#F5B84B" style="margin-left: auto; flex: 0 0 14px; width: 14px; height: 14px; border-radius: 99px; border: 1.5px solid #3F3F46; border-top-color: #F5B84B; display: flex; align-items: center; justify-content: center"><svg data-k="k1ic" width="8" height="8" viewBox="0 0 12 12" aria-hidden="true" style="opacity: 0"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#000000" stroke-width="2.4"></path></svg></span></span><span data-k="k1d" class="dz" style="font-size: 13px; line-height: 1.45; color: #A1A1AA">Stop dragged closer at 14:28:40, then cancelled from the order panel at 14:30:12</span></div></div><div data-k="k2" class="dz" style="position: relative; display: flex; gap: 12px; align-items: flex-start; padding-bottom: 6px"><span style="position: absolute; left: 13px; top: 32px; bottom: -6px; width: 2px; background: #1F1F22"><span data-k="k2l" style="display: block; width: 2px; height: 0; background: #F5B84B"></span></span><span style="flex: 0 0 28px; width: 28px; height: 28px; border-radius: 8px; background: #000000; border: 1px solid #2A2A2E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #ffffff"><img src="assets/rithmic-mark.png" alt="" style="width: 17px; height: auto; display: block"></span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-top: 4px"><span style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #ffffff">Reading the order history in Rithmic<span data-k="k2i" data-col="#F5B84B" style="margin-left: auto; flex: 0 0 14px; width: 14px; height: 14px; border-radius: 99px; border: 1.5px solid #3F3F46; border-top-color: #F5B84B; display: flex; align-items: center; justify-content: center"><svg data-k="k2ic" width="8" height="8" viewBox="0 0 12 12" aria-hidden="true" style="opacity: 0"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#000000" stroke-width="2.4"></path></svg></span></span><span data-k="k2d" class="dz" style="font-size: 13px; line-height: 1.45; color: #A1A1AA">Stop at 18,412.25 placed 14:21:44 · cancel received 14:30:12 · no rejections</span></div></div><div data-k="k3" class="dz" style="position: relative; display: flex; gap: 12px; align-items: flex-start; padding-bottom: 6px"><span style="position: absolute; left: 13px; top: 32px; bottom: -6px; width: 2px; background: #1F1F22"><span data-k="k3l" style="display: block; width: 2px; height: 0; background: #F5B84B"></span></span><span style="flex: 0 0 28px; width: 28px; height: 28px; border-radius: 8px; background: #000000; border: 1px solid #2A2A2E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #ffffff"><img src="assets/rithmic-mark.png" alt="" style="width: 17px; height: auto; display: block"></span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-top: 4px"><span style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #ffffff">Checking the Rithmic connection log<span data-k="k3i" data-col="#F5B84B" style="margin-left: auto; flex: 0 0 14px; width: 14px; height: 14px; border-radius: 99px; border: 1.5px solid #3F3F46; border-top-color: #F5B84B; display: flex; align-items: center; justify-content: center"><svg data-k="k3ic" width="8" height="8" viewBox="0 0 12 12" aria-hidden="true" style="opacity: 0"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#000000" stroke-width="2.4"></path></svg></span></span><span data-k="k3d" class="dz" style="font-size: 13px; line-height: 1.45; color: #A1A1AA">Connected all session · 0 disconnects · normal latency</span></div></div><div data-k="k4" class="dz" style="position: relative; display: flex; gap: 12px; align-items: flex-start; padding-bottom: 6px"><span style="flex: 0 0 28px; width: 28px; height: 28px; border-radius: 8px; background: #18181B; border: 1px solid #3F3F46; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #ffffff"><svg width="13" height="14" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 2.5A1.5 1.5 0 0 1 3.5 1H12v12H3.5A1.5 1.5 0 0 0 2 14.5z M2 14.5A1.5 1.5 0 0 0 3.5 16H12" fill="none" stroke="#ffffff" stroke-width="1.3"/><path d="M5 5h4.5M5 7.5h4.5" stroke="#ffffff" stroke-width="1.2"/></svg></span><div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-top: 4px"><span style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: #ffffff">Matching it against your rulebook<span data-k="k4i" data-col="#F5B84B" style="margin-left: auto; flex: 0 0 14px; width: 14px; height: 14px; border-radius: 99px; border: 1.5px solid #3F3F46; border-top-color: #F5B84B; display: flex; align-items: center; justify-content: center"><svg data-k="k4ic" width="8" height="8" viewBox="0 0 12 12" aria-hidden="true" style="opacity: 0"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#000000" stroke-width="2.4"></path></svg></span></span><span data-k="k4d" class="dz" style="font-size: 13px; line-height: 1.45; color: #A1A1AA">Rule 4.2: trader-cancelled stops aren’t eligible for a reset</span></div></div></div><div data-k="bv" class="dz" style="align-self: flex-start"><div style="display: inline-flex; background: #F5B84B; color: #000000; border-radius: 99px; padding: 6px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.1em">WHO’S AT FAULT: TRADER ACTION</div></div></div></div><div data-k="b2" class="dz" style="align-self: flex-start; max-width: 92%"><div style="display: flex; gap: 10px; align-items: flex-end"><span style="flex: 0 0 26px; width: 26px; height: 26px; border-radius: 8px; background: #ffffff; border: 1px solid #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; color: #ffffff"><svg width="16" height="11" viewBox="0 0 34 22" aria-hidden="true"><path d="M1 20 L9 8 L15 15 L24 2 L33 20" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></path></svg></span><div style="background: #ffffff; color: #000000; border-radius: 16px 16px 16px 4px; padding: 12px 16px; font-size: 14.5px; line-height: 1.5"><span data-k="b2t"></span></div></div></div><div data-k="br" class="dz" style="align-self: stretch"><div style="display: flex; flex-direction: column; gap: 6px; border: 1px solid #2A2A2E; border-radius: 14px; padding: 12px 16px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #ffffff">✓ RESOLVED IN 12 SECONDS · NO HUMAN NEEDED</span><span style="font-size: 13.5px; line-height: 1.5; color: #A1A1AA">Your team is only brought in when even FILL TRACER can’t find the answer, and they get the full investigation attached.</span></div></div></div></div></div>
+</div>
+</section>
+
+<section id="team" class="sec" style="padding: 112px 24px; border-top: 1px solid #1A1A1D">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 64px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span style="font: 400 13px 'JetBrains Mono', monospace; letter-spacing: 0.25em; color: #71717A">THE TEAM</span>
+<h2 data-tf="light" aria-label="Built by people who work inside the problem." style="font-weight: 500; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.045em"><span aria-hidden="true"><span class="tfw" style="color: #46464A">Built</span> <span class="tfw" style="color: #46464A">by</span> <span class="tfw" style="color: #46464A">people</span> <span class="tfw" style="color: #46464A">who</span> <span class="tfw" style="color: #46464A">work</span> <span class="tfw" style="color: #46464A">inside</span> <span class="tfw" style="color: #46464A">the</span> <span class="tfw" style="color: #46464A">problem.</span></span></h2>
+</div>
+<p style="flex: 1 1 360px; font-size: 19px; line-height: 1.5; font-weight: 500; color: #ffffff">One of us handles trading platform support and Rithmic every day. The other builds AI for organisations that can't afford mistakes.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<article style="display: flex; flex-direction: column; border: 1px solid #1F1F22; border-radius: 20px; overflow: hidden; background: #070708">
+<img src="assets/archie.jpg" alt="Archie, co-founder" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 28px; flex: 1">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px"><h3 style="font-weight: 500; font-size: 28px; letter-spacing: -0.03em">Archie</h3><span style="font: 400 12px 'JetBrains Mono', monospace; letter-spacing: 0.14em; color: #8A8A93">CO-FOUNDER · PLATFORMS &amp; RITHMIC</span></div>
+<p style="font-size: 16.5px; line-height: 1.6; color: #A1A1AA">Works at Tradesea, a futures trading platform, where he deals with Rithmic every day. He has seen first-hand how long support teams spend working out whether a problem came from Rithmic, the trader or the firm, and knows exactly what they need to see.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 6px; margin-top: auto"><span style="font: 400 11px 'JetBrains Mono', monospace; letter-spacing: 0.18em; color: #63636B; width: 100%; margin-bottom: 2px">WORKS WITH</span><span style="display: inline-flex; align-items: center; gap: 8px; height: 34px; box-sizing: border-box; border: 1px solid #2A2A2E; border-radius: 99px; padding: 0 14px; background: #0D0D0F"><img src="assets/tradesea-logo.png" alt="Tradesea" style="display: block; height: 17px; width: auto"></span><span style="display: inline-flex; align-items: center; gap: 8px; height: 34px; box-sizing: border-box; border: 1px solid #2A2A2E; border-radius: 99px; padding: 0 14px; background: #0D0D0F"><img src="assets/rithmic-logo.png" alt="Rithmic" style="display: block; height: 19px; width: auto"></span></div>
+</div>
+</article>
+<article style="display: flex; flex-direction: column; border: 1px solid #1F1F22; border-radius: 20px; overflow: hidden; background: #070708">
+<img src="assets/rufus.jpg" alt="Rufus, co-founder" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 28px; flex: 1">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px"><h3 style="font-weight: 500; font-size: 28px; letter-spacing: -0.03em">Rufus</h3><span style="font: 400 12px 'JetBrains Mono', monospace; letter-spacing: 0.14em; color: #8A8A93">CO-FOUNDER · AI</span></div>
+<p style="font-size: 16.5px; line-height: 1.6; color: #A1A1AA">An AI consultant who has built systems for Ralph Lauren and the UK Department for Work and Pensions. He makes sure FILL TRACER works on real account data safely, accurately and at scale.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 6px; margin-top: auto"><span style="font: 400 11px 'JetBrains Mono', monospace; letter-spacing: 0.18em; color: #63636B; width: 100%; margin-bottom: 2px">WORKS WITH</span><span style="display: inline-flex; align-items: center; gap: 8px; height: 34px; box-sizing: border-box; border: 1px solid #2A2A2E; border-radius: 99px; padding: 0 14px; background: #0D0D0F"><span style="font: 400 11.5px Georgia, 'Times New Roman', serif; letter-spacing: 0.12em; color: #FFFFFF; white-space: nowrap">RALPH LAUREN</span></span><span style="display: inline-flex; align-items: center; gap: 8px; height: 34px; box-sizing: border-box; border: 1px solid #2A2A2E; border-radius: 99px; padding: 0 14px; background: #0D0D0F"><span aria-hidden="true" style="display: block; width: 3px; height: 18px; border-radius: 1px; background: #00BCB5"></span><span style="font: 700 13px Arial, Helvetica, sans-serif; color: #FFFFFF; white-space: nowrap">Department for Work &amp; Pensions</span></span></div>
+</div>
+</article>
+</div>
+<span style="font-size: 13px; color: #63636B">Company names describe our team's experience. They don't mean these companies endorse or partner with FILL TRACER.</span>
+</div>
+</section>
+
+<section id="flow" class="sec" style="padding: 112px 24px; border-top: 1px solid #1A1A1D">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
+<span style="font: 400 13px 'JetBrains Mono', monospace; letter-spacing: 0.25em; color: #71717A">THE FLOW</span>
+<h2 data-tf="light" aria-label="Same question. Two very different flows." style="max-width: 22em; margin: 0 auto; font-weight: 500; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.045em"><span aria-hidden="true"><span class="tfw" style="color: #46464A">Same</span> <span class="tfw" style="color: #46464A">question.</span> <span class="tfw" style="color: #46464A">Two</span> <span class="tfw" style="color: #46464A">very</span> <span class="tfw" style="color: #46464A">different</span> <span class="tfw" style="color: #46464A">flows.</span></span></h2>
+</div>
+<div style="display: flex; flex-direction: column; max-width: 1000px; width: 100%; margin: 0 auto"><div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center"><span style="display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.18em; color: #3B82F6"><span style="width: 8px; height: 8px; border-radius: 99px; background: #3B82F6"></span>A TRADER ASKS</span><div class="vf-q" style="max-width: 520px; background: #3B82F6; color: #ffffff; border-radius: 18px; padding: 16px 22px; font-size: 18px; line-height: 1.4; font-weight: 500">“My account got closed for the daily loss limit, but my stop should have filled. Why?”</div></div><div style="display: flex; flex-direction: column; align-items: stretch"><div style="width: 0; height: 28px; border-left: 2px solid #3F3F46; align-self: center"></div><div class="vf-fork" style="margin: 0 calc(25% - 8px); height: 28px; border: 2px solid #3F3F46; border-bottom: none; border-radius: 14px 14px 0 0"></div></div><div class="vf-cols" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start"><div style="display: flex; flex-direction: column; min-width: 0"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><span class="vf-h" style="font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: #8A8A93">Your current bot</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: #63636B">FAQ ONLY</span></div><div style="width: 0; height: 28px; border-left: 2px dashed #3F3F46; align-self: center"></div><div class="vf-step" style="display: flex; gap: 14px; align-items: flex-start; border: 1px dashed #2A2A2E; background: transparent; border-radius: 14px; padding: 16px 18px"><span class="vf-num" style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 99px; display: flex; align-items: center; justify-content: center; border: 1px solid #3F3F46; color: #71717A; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600">01</span><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="vf-t" style="font-size: 17px; font-weight: 500; line-height: 1.3; color: #A1A1AA">Searches the FAQ</span><span class="vf-d" style="font-size: 14.5px; line-height: 1.45; color: #63636B">Finds an article on daily loss rules</span></div></div><div style="width: 0; height: 28px; border-left: 2px dashed #3F3F46; align-self: center"></div><div class="vf-step" style="display: flex; gap: 14px; align-items: flex-start; border: 1px dashed #2A2A2E; background: transparent; border-radius: 14px; padding: 16px 18px"><span class="vf-num" style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 99px; display: flex; align-items: center; justify-content: center; border: 1px solid #3F3F46; color: #71717A; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600">02</span><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="vf-t" style="font-size: 17px; font-weight: 500; line-height: 1.3; color: #A1A1AA">Can’t see the account</span><span class="vf-d" style="font-size: 14.5px; line-height: 1.45; color: #63636B">No access to Rithmic, the platform or the CRM</span></div></div><div style="width: 0; height: 28px; border-left: 2px dashed #3F3F46; align-self: center"></div><div class="vf-step" style="display: flex; gap: 14px; align-items: flex-start; border: 1px dashed #2A2A2E; background: transparent; border-radius: 14px; padding: 16px 18px"><span class="vf-num" style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 99px; display: flex; align-items: center; justify-content: center; border: 1px solid #3F3F46; color: #71717A; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600">03</span><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="vf-t" style="font-size: 17px; font-weight: 500; line-height: 1.3; color: #A1A1AA">Sends a generic answer</span><span class="vf-d" style="font-size: 14.5px; line-height: 1.45; color: #63636B">The trader still doesn’t know why</span></div></div><div style="width: 0; height: 28px; border-left: 2px dashed #3F3F46; align-self: center"></div><div class="vf-step" style="display: flex; gap: 14px; align-items: flex-start; border: 1px dashed #2A2A2E; background: transparent; border-radius: 14px; padding: 16px 18px"><span class="vf-num" style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 99px; display: flex; align-items: center; justify-content: center; border: 1px solid #3F3F46; color: #71717A; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600">04</span><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="vf-t" style="font-size: 17px; font-weight: 500; line-height: 1.3; color: #A1A1AA">Hands it to a human</span><span class="vf-d" style="font-size: 14.5px; line-height: 1.45; color: #63636B">Ticket opened, reply in 24–48 hours</span></div></div><div style="width: 0; height: 28px; border-left: 2px dashed #3F3F46; align-self: center"></div><div class="vf-end" style="display: flex; flex-direction: column; gap: 8px; border: 1px solid #3B1D1D; background: #120A0A; border-radius: 16px; padding: 20px 22px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; color: #F87171">✕ COSTS TIME AND MONEY</span><span class="vf-t" style="font-size: 17px; font-weight: 500; line-height: 1.35; color: #E4E4E7">Your team digs through every system by hand.</span><span class="vf-d" style="font-size: 14.5px; line-height: 1.45; color: #8A8A93">~45 min of staff time, a 1–2 day wait and an angry trader.</span></div></div><div style="display: flex; flex-direction: column; min-width: 0"><div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><span class="vf-h" style="font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: #ffffff">FILL TRACER</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: #A1A1AA">FULLY INTEGRATED</span></div><div style="width: 0; height: 28px; border-left: 2px solid #ffffff; align-self: center"></div><div class="vf-step" style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #3F3F46; background: #0F0F11; border-radius: 14px; padding: 16px 18px"><span class="vf-num" style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 99px; display: flex; align-items: center; justify-content: center; background: #ffffff; color: #000000; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600">01</span><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="vf-t" style="font-size: 17px; font-weight: 500; line-height: 1.3; color: #ffffff">Checks your CRM</span><span class="vf-d" style="font-size: 14.5px; line-height: 1.45; color: #A1A1AA">Who the trader is, their account and its rules</span></div></div><div style="width: 0; height: 28px; border-left: 2px solid #ffffff; align-self: center"></div><div class="vf-step" style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #3F3F46; background: #0F0F11; border-radius: 14px; padding: 16px 18px"><span class="vf-num" style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 99px; display: flex; align-items: center; justify-content: center; background: #ffffff; color: #000000; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600">02</span><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="vf-t" style="font-size: 17px; font-weight: 500; line-height: 1.3; color: #ffffff">Checks the trading platform</span><span class="vf-d" style="font-size: 14.5px; line-height: 1.45; color: #A1A1AA">What the trader did and saw</span></div></div><div style="width: 0; height: 28px; border-left: 2px solid #ffffff; align-self: center"></div><div class="vf-step" style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #3F3F46; background: #0F0F11; border-radius: 14px; padding: 16px 18px"><span class="vf-num" style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 99px; display: flex; align-items: center; justify-content: center; background: #ffffff; color: #000000; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600">03</span><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="vf-t" style="font-size: 17px; font-weight: 500; line-height: 1.3; color: #ffffff">Checks Rithmic</span><span class="vf-d" style="font-size: 14.5px; line-height: 1.45; color: #A1A1AA">Orders, fills and connection logs</span></div></div><div style="width: 0; height: 28px; border-left: 2px solid #ffffff; align-self: center"></div><div class="vf-step" style="display: flex; gap: 14px; align-items: flex-start; border: 1px solid #3F3F46; background: #0F0F11; border-radius: 14px; padding: 16px 18px"><span class="vf-num" style="flex: 0 0 auto; width: 26px; height: 26px; border-radius: 99px; display: flex; align-items: center; justify-content: center; background: #ffffff; color: #000000; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600">04</span><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="vf-t" style="font-size: 17px; font-weight: 500; line-height: 1.3; color: #ffffff">Works out who’s at fault</span><span class="vf-d" style="font-size: 14.5px; line-height: 1.45; color: #A1A1AA">Rithmic, the trader, or something else</span></div></div><div style="width: 0; height: 28px; border-left: 2px solid #ffffff; align-self: center"></div><div class="vf-end" style="display: flex; flex-direction: column; gap: 8px; background: #ffffff; color: #000000; border-radius: 16px; padding: 20px 22px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em">✓ SOLVED IN SECONDS</span><span class="vf-t" style="font-size: 17px; font-weight: 600; line-height: 1.35">The trader gets a clear answer with the evidence.</span><span class="vf-d" style="font-size: 14.5px; line-height: 1.45; color: #52525B">A human is only brought in if even FILL TRACER can’t find the answer.</span></div></div></div></div>
+</div>
+</section>
+
+<section id="how" class="sec" style="padding: 112px 24px; border-top: 1px solid #1A1A1D">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 64px">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 20px">
+<span style="font: 400 13px 'JetBrains Mono', monospace; letter-spacing: 0.25em; color: #71717A">HOW IT WORKS</span>
+<h2 data-tf="light" aria-label="From one call to live on your site." style="font-weight: 500; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.045em"><span aria-hidden="true"><span class="tfw" style="color: #46464A">From</span> <span class="tfw" style="color: #46464A">one</span> <span class="tfw" style="color: #46464A">call</span> <span class="tfw" style="color: #46464A">to</span> <span class="tfw" style="color: #46464A">live</span> <span class="tfw" style="color: #46464A">on</span> <span class="tfw" style="color: #46464A">your</span> <span class="tfw" style="color: #46464A">site.</span></span></h2>
+</div>
+<p style="flex: 1 1 360px; font-size: 19px; line-height: 1.5; font-weight: 500; color: #ffffff">It starts with a call. The demo is free, and there's no commitment until you decide to go ahead.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+
+<div style="flex: 1 1 300px; min-width: 0; border-top: 1px solid #ffffff; padding-top: 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 400 13px 'JetBrains Mono', monospace; letter-spacing: 0.2em; color: #8A8A93">STEP 01</span>
+<h3 style="font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -0.03em">Book a call</h3>
+<p style="font-size: 16px; line-height: 1.6; color: #A1A1AA">Tell us how your support runs today: your CRM, your trading platform and where tickets get stuck.</p>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; border-top: 1px solid #ffffff; padding-top: 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 400 13px 'JetBrains Mono', monospace; letter-spacing: 0.2em; color: #8A8A93">STEP 02</span>
+<h3 style="font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -0.03em">See the full demo, free</h3>
+<p style="font-size: 16px; line-height: 1.6; color: #A1A1AA">We walk you through FILL TRACER solving real trader questions end to end, from first message to final answer.</p>
+</div>
+
+<div style="flex: 1 1 300px; min-width: 0; border-top: 1px solid #ffffff; padding-top: 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font: 400 13px 'JetBrains Mono', monospace; letter-spacing: 0.2em; color: #8A8A93">STEP 03</span>
+<h3 style="font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -0.03em">We build it for your firm</h3>
+<p style="font-size: 16px; line-height: 1.6; color: #A1A1AA">If you go ahead, we connect your systems, load your rules and put it live on your site. Your team keeps working as it does now.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="offer" class="sec" style="padding: 0 24px 112px">
+<div style="max-width: 1240px; margin: 0 auto; border: 1px solid #ffffff; border-radius: 20px; padding: clamp(28px, 5vw, 64px); display: flex; flex-direction: column; gap: 40px; background: #070708">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px 64px">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 20px">
+<span style="font: 400 13px 'JetBrains Mono', monospace; letter-spacing: 0.25em; color: #71717A">BETA ACCESS · LIMITED PLACES</span>
+<h2 data-tf="light" aria-label="Become one of our first firms." style="font-weight: 500; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.045em"><span aria-hidden="true"><span class="tfw" style="color: #46464A">Become</span> <span class="tfw" style="color: #46464A">one</span> <span class="tfw" style="color: #46464A">of</span> <span class="tfw" style="color: #46464A">our</span> <span class="tfw" style="color: #46464A">first</span> <span class="tfw" style="color: #46464A">firms.</span></span></h2>
+</div>
+<p style="flex: 1 1 360px; font-size: 19px; line-height: 1.5; font-weight: 500; color: #ffffff">FILL TRACER is in beta, so the firms that join now get beta pricing: the full build-out free and half the monthly cost.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 1px; background: #1F1F22; border: 1px solid #1F1F22; border-radius: 14px; overflow: hidden">
+<div style="flex: 1 1 340px; min-width: 0; background: #000000; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+<span style="font: 400 12.5px 'JetBrains Mono', monospace; letter-spacing: 0.18em; color: #8A8A93">FULL BUILD-OUT</span>
+<b style="font-weight: 500; font-size: clamp(48px, 6vw, 80px); line-height: 1; letter-spacing: -0.05em; color: #FF2E93">Free</b>
+<p style="font-size: 16px; line-height: 1.6; color: #A1A1AA">We connect your CRM, trading platform and Rithmic, load your FAQ and rulebook, and put it live on your site.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: #000000; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+<span style="font: 400 12.5px 'JetBrains Mono', monospace; letter-spacing: 0.18em; color: #8A8A93">MONTHLY COST</span>
+<b style="font-weight: 500; font-size: clamp(48px, 6vw, 80px); line-height: 1; letter-spacing: -0.05em; color: #FF2E93">50% off</b>
+<p style="font-size: 16px; line-height: 1.6; color: #A1A1AA">Beta pricing on the monthly plan for firms that join during the beta.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+<a class="btnw" href="#demo" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px; border-radius: 6px; background: #ffffff; color: #000000; font-weight: 500; font-size: 17px; text-decoration: none">Book your free demo<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6" fill="none" stroke="#000000" stroke-width="1.6"></path></svg></a>
+<span style="font-size: 15px; color: #8A8A93">Beta places are limited. It all starts with a call.</span>
+</div>
+</div>
+</section>
+
+<section id="faq" class="sec" style="padding: 112px 24px; border-top: 1px solid #1A1A1D">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px">
+<span style="font: 400 13px 'JetBrains Mono', monospace; letter-spacing: 0.25em; color: #71717A">FAQ</span>
+<h2 data-tf="light" aria-label="Before you book." style="font-weight: 500; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.045em"><span aria-hidden="true"><span class="tfw" style="color: #46464A">Before</span> <span class="tfw" style="color: #46464A">you</span> <span class="tfw" style="color: #46464A">book.</span></span></h2>
+</div>
+<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; border-top: 1px solid #1F1F22">
+
+<details style="border-bottom: 1px solid #1F1F22; padding: 20px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 500; font-size: 18px; min-height: 32px">What happens on the call?<svg class="pm" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; transition: transform .2s"><path d="M10 3v14M3 10h14" stroke="#ffffff" stroke-width="1.6"></path></svg></summary>
+<p style="margin-top: 12px; font-size: 16px; line-height: 1.6; color: #A1A1AA; max-width: 62ch">We ask how your support works today, then show you a full demo of FILL TRACER diagnosing trader issues across the CRM, the trading platform and Rithmic.</p>
+</details>
+
+<details style="border-bottom: 1px solid #1F1F22; padding: 20px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 500; font-size: 18px; min-height: 32px">Is the demo really free?<svg class="pm" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; transition: transform .2s"><path d="M10 3v14M3 10h14" stroke="#ffffff" stroke-width="1.6"></path></svg></summary>
+<p style="margin-top: 12px; font-size: 16px; line-height: 1.6; color: #A1A1AA; max-width: 62ch">Yes. The call and the demo cost nothing, and there is no obligation to go ahead.</p>
+</details>
+
+<details style="border-bottom: 1px solid #1F1F22; padding: 20px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 500; font-size: 18px; min-height: 32px">What do beta firms get?<svg class="pm" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; transition: transform .2s"><path d="M10 3v14M3 10h14" stroke="#ffffff" stroke-width="1.6"></path></svg></summary>
+<p style="margin-top: 12px; font-size: 16px; line-height: 1.6; color: #A1A1AA; max-width: 62ch">Because we’re still in beta, firms that join now get the full build-out free and 50% off the monthly cost. Places are limited.</p>
+</details>
+
+<details style="border-bottom: 1px solid #1F1F22; padding: 20px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 500; font-size: 18px; min-height: 32px">Can FILL TRACER change anything on an account?<svg class="pm" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; transition: transform .2s"><path d="M10 3v14M3 10h14" stroke="#ffffff" stroke-width="1.6"></path></svg></summary>
+<p style="margin-top: 12px; font-size: 16px; line-height: 1.6; color: #A1A1AA; max-width: 62ch">No. Its access is read-only. It can never place, change or close orders, or move money.</p>
+</details>
+
+<details style="border-bottom: 1px solid #1F1F22; padding: 20px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 500; font-size: 18px; min-height: 32px">Does it replace our support team?<svg class="pm" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; transition: transform .2s"><path d="M10 3v14M3 10h14" stroke="#ffffff" stroke-width="1.6"></path></svg></summary>
+<p style="margin-top: 12px; font-size: 16px; line-height: 1.6; color: #A1A1AA; max-width: 62ch">No. It takes the repetitive account checks off them. Your team still owns refunds, exceptions and anything sensitive, and gets those cases already investigated.</p>
+</details>
+
+<details style="border-bottom: 1px solid #1F1F22; padding: 20px 0">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 500; font-size: 18px; min-height: 32px">We already have a chatbot. Why switch?<svg class="pm" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; transition: transform .2s"><path d="M10 3v14M3 10h14" stroke="#ffffff" stroke-width="1.6"></path></svg></summary>
+<p style="margin-top: 12px; font-size: 16px; line-height: 1.6; color: #A1A1AA; max-width: 62ch">Your current bot answers from the FAQ and hands everything else to a person. FILL TRACER checks the account itself, so far fewer tickets reach your team.</p>
+</details>
+
+</div>
+</div>
+</section>
+
+<section id="demo" class="sec" style="padding: 24px 24px 96px">
+<div class="cta-band" style="max-width: 1240px; margin: 0 auto; background: #ffffff; color: #000000; border-radius: 20px; padding: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 data-tf="dark" aria-label="Get a full demo, free." style="font-weight: 500; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.04; letter-spacing: -0.045em"><span aria-hidden="true"><span class="tfw" style="color: #C4C4CC">Get</span> <span class="tfw" style="color: #C4C4CC">a</span> <span class="tfw" style="color: #C4C4CC">full</span> <span class="tfw" style="color: #C4C4CC">demo,</span> <span class="tfw" style="color: #C4C4CC">free.</span></span></h2>
+<p style="font-size: 18px; line-height: 1.55; color: #3F3F46; max-width: 46ch">Book a call with Archie and Rufus. We'll show you FILL TRACER working through the kind of tickets your team handles every day.</p>
+</div>
+<a class="btnp" href="#demo" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 30px; border-radius: 6px; background: #FF2E93; color: #000000; font-weight: 500; font-size: 17px; text-decoration: none">Book a call<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M10 1l6 6-6 6" fill="none" stroke="#000000" stroke-width="1.6"></path></svg></a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #1A1A1D; padding: 28px 24px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13.5px; color: #71717A">
+<span>FILL TRACER · AI support for prop trading firms · hello@filltracer.example</span>
+<span>Working name. Rithmic is a trademark of its owner.</span>
+</div>
+</footer>
+</div>
+<script>
+(function(){
+class DCLogic{constructor(p){this.props=p}}
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.cv = null;
+this.raf = 0;
+this.mx = 0;
+this.setCv = (el) => { this.cv = el; };
+this.setDemo = (el) => { this.demo = el; };
+this.setVis = (el) => { this.vis = el; };
+}
+componentDidMount() { this.boot(); this.boot2(); this.boot3(); }
+componentWillUnmount() {
+cancelAnimationFrame(this.raf); cancelAnimationFrame(this.raf2); cancelAnimationFrame(this.raf3); if (this.io) this.io.disconnect();
+if (this.onResize) window.removeEventListener('resize', this.onResize);
+}
+boot() {
+const cv = this.cv;
+if (!cv) { this.raf = requestAnimationFrame(() => this.boot()); return; }
+const ctx = cv.getContext('2d');
+if (!ctx) return;
+const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let W = 0, H = 0, dpr = 1;
+const size = () => {
+dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+W = cv.clientWidth; H = cv.clientHeight;
+cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+if (reduce) frame(9);
+};
+this.onResize = size;
+window.addEventListener('resize', size);
+const host = cv.parentElement;
+if (host) host.addEventListener('pointermove', (e) => {
+const r = host.getBoundingClientRect();
+this.mx = (e.clientX - r.left) / r.width - 0.5;
+const c = cv.getBoundingClientRect();
+this.px = e.clientX - c.left; this.py = e.clientY - c.top; this.pin = true;
+});
+if (host) host.addEventListener('pointerleave', () => { this.pin = false; });
+let bx = 0, bz = 0, bamp = 0;
+const hgt = (x, z, t) => 4.4 * Math.exp(-(x * x + z * z) / 7.5) + 0.22 * Math.sin(0.55 * x + t * 0.7) * Math.cos(0.45 * z + t * 0.5);
+const mkRoute = (gx, gz, zFirst) => {
+const S = 1.5, X = gx * S, Z = gz * S, pts = [];
+const seg = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.round(L / 0.3)); for (let k = pts.length ? 1 : 0; k <= n; k++) pts.push([x0 + (x1 - x0) * k / n, z0 + (z1 - z0) * k / n]); };
+if (zFirst) { seg(0, 0, 0, Z); seg(0, Z, X, Z); } else { seg(0, 0, X, 0); seg(X, 0, X, Z); }
+return { pts, label: '' };
+};
+const ROUTES_W = [[3, 2, 0], [-2, 5, 1], [5, 1, 0], [-4, 3, 0], [7, 6, 1], [-5, 9, 1], [2, 8, 0, 'CRM'], [8, 2, 1], [4, 5, 0], [0, 7, 1, 'Rithmic'], [9, 9, 0], [10, 4, 1], [5, 10, 1], [-3, 10, 0], [7, -1, 0], [1, 4, 0, 'Risk management system']].map((r) => Object.assign(mkRoute(r[0], r[1], r[2]), { label: r[3] || '' }));
+const ROUTES_N = [[2, 2, 0], [-2, 4, 1], [4, -1, 0], [-4, 1, 0], [5, 5, 1], [-5, 6, 1], [1, 6, 0], [3, 3, 1], [6, 2, 0], [-6, 3, 1], [3, 7, 1], [-3, 7, 0]].map((r) => Object.assign(mkRoute(r[0], r[1], r[2]), { label: r[3] || '' }));
+const NODES = [
+{ n: 'a' }, { n: 'b' }, { n: 'c' }, { n: 'd' }, { n: 'e' }, { n: 'f' }, { n: 'g' }, { n: 'h' }, { n: 'i' }
+];
+let yawS = 0;
+const sprite = document.createElement('canvas');
+sprite.width = sprite.height = 64;
+{ const sc = sprite.getContext('2d'); const g = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
+g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); sc.fillStyle = g; sc.fillRect(0, 0, 64, 64); }
+const frame = (t) => {
+yawS += ((Math.sin(t * 0.09) * 0.12 + this.mx * 0.35) - yawS) * 0.05;
+const yaw = yawS + 0.2;
+const narrow = W < 600;
+const R = narrow ? 15 : 13, camY = narrow ? 5.2 : 2.6;
+const cam = [Math.sin(yaw) * R, camY, -Math.cos(yaw) * R];
+const tgt = [0, 3.0, 0];
+let f = [tgt[0] - cam[0], tgt[1] - cam[1], tgt[2] - cam[2]];
+let fl = Math.hypot(f[0], f[1], f[2]); f = [f[0] / fl, f[1] / fl, f[2] / fl];
+let r = [f[2], 0, -f[0]]; let rl = Math.hypot(r[0], r[2]); r = [r[0] / rl, 0, r[2] / rl];
+const u = [-(r[1] * f[2] - r[2] * f[1]), -(r[2] * f[0] - r[0] * f[2]), -(r[0] * f[1] - r[1] * f[0])];
+const F = Math.max(W, H * 1.2) * (W < 600 ? 0.7 : 0.62);
+const cy0 = H * (W < 600 ? 0.3 : 0.4);
+const P = (x, y, z) => {
+const d = [x - cam[0], y - cam[1], z - cam[2]];
+const zz = d[0] * f[0] + d[1] * f[1] + d[2] * f[2];
+if (zz < 0.5) return null;
+return [W * (W < 760 ? 0.5 : 0.63) + (d[0] * r[0] + d[1] * r[1] + d[2] * r[2]) * F / zz, cy0 - (d[0] * u[0] + d[1] * u[1] + d[2] * u[2]) * F / zz, zz];
+};
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, H);
+let hit = null;
+if (this.pin) {
+const a = (this.px - W / 2) / F, b = -(this.py - cy0) / F;
+const dv = [f[0] + r[0] * a + u[0] * b, f[1] + r[1] * a + u[1] * b, f[2] + r[2] * a + u[2] * b];
+for (let s = 2; s < 45; s += 0.2) {
+const x = cam[0] + dv[0] * s, y = cam[1] + dv[1] * s, z = cam[2] + dv[2] * s;
+if (Math.abs(x) > 16 || Math.abs(z) > 16) continue;
+if (y <= hgt(x, z, t)) { hit = [x, z]; break; }
+}
+}
+if (hit) { bx += (hit[0] - bx) * (bamp < 0.05 ? 1 : 0.12); bz += (hit[1] - bz) * (bamp < 0.05 ? 1 : 0.12); }
+bamp += ((hit ? 1 : 0) - bamp) * 0.07;
+const WP = 5.5, wph = (t / WP) % 1, WR = wph * 14.5, wfade = Math.pow(Math.min(1, (1 - wph) / 0.45), 1.5) * (1 - 0.25 * wph);
+const wv = (x, z) => { const d = Math.hypot(x, z) - WR; return d > 4 || d < -4 ? 0 : Math.exp(-d * d / 2.2) * wfade; };
+const hg = (x, z) => {
+const dx = x - bx, dz = z - bz;
+return hgt(x, z, t) + 0.2 * wv(x, z) + (bamp > 0.01 ? bamp * 1.8 * Math.exp(-(dx * dx + dz * dz) / 5) : 0);
+};
+const N = 10, S = 1.5, st = 0.3;
+ctx.lineCap = 'round';
+const buckets = new Map();
+for (let dir = 0; dir < 2; dir++) {
+for (let i = -N; i <= N; i++) {
+let prev = null;
+for (let s = -N; s <= N + 0.001; s += st) {
+const x = dir ? i * S : s, z = dir ? s : i * S;
+const p = P(x, hg(x, z), z);
+if (p && prev) {
+const bd = bamp > 0.01 ? bamp * Math.exp(-((x - bx) * (x - bx) + (z - bz) * (z - bz)) / 5) : 0;
+const a = Math.round(Math.min(0.95, Math.max(0.04, Math.min(0.42, 0.9 - p[2] / 24)) + 0.45 * bd + 0.32 * wv(x, z)) * 80);
+const lw = Math.round(Math.max(0.5, Math.min(1.6, 12 / p[2])) * 4);
+const key = a * 16 + lw;
+let path = buckets.get(key);
+if (!path) { path = new Path2D(); buckets.set(key, path); }
+path.moveTo(prev[0], prev[1]); path.lineTo(p[0], p[1]);
+}
+prev = p;
+}
+}
+}
+buckets.forEach((path, key) => {
+ctx.strokeStyle = 'rgba(255,255,255,' + (Math.floor(key / 16) / 80).toFixed(4) + ')';
+ctx.lineWidth = (key % 16) / 4;
+ctx.stroke(path);
+});
+if (W >= 760) {
+const vg = ctx.createLinearGradient(0, 0, W * 0.62, 0);
+vg.addColorStop(0, 'rgba(0,0,0,0.88)'); vg.addColorStop(0.55, 'rgba(0,0,0,0.55)'); vg.addColorStop(1, 'rgba(0,0,0,0)');
+ctx.fillStyle = vg; ctx.fillRect(0, 0, W * 0.62, H);
+} else {
+const vg = ctx.createLinearGradient(0, H * 0.45, 0, H);
+vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(0.35, 'rgba(0,0,0,0.75)'); vg.addColorStop(1, 'rgba(0,0,0,0.92)');
+ctx.fillStyle = vg; ctx.fillRect(0, H * 0.45, W, H * 0.55);
+}
+const top = ctx.createLinearGradient(0, 0, 0, 120);
+top.addColorStop(0, 'rgba(0,0,0,0.9)'); top.addColorStop(1, 'rgba(0,0,0,0)');
+ctx.fillStyle = top; ctx.fillRect(0, 0, W, 120);
+const bot = ctx.createLinearGradient(0, H - 90, 0, H);
+bot.addColorStop(0, 'rgba(0,0,0,0)'); bot.addColorStop(1, 'rgba(0,0,0,1)');
+ctx.fillStyle = bot; ctx.fillRect(0, H - 90, W, 90);
+const sprite2 = sprite;
+const glow = (p, rad, al) => {
+if (al <= 0.005) return;
+ctx.globalAlpha = Math.min(1, al);
+ctx.drawImage(sprite2, p[0] - rad, p[1] - rad, rad * 2, rad * 2);
+ctx.globalAlpha = 1;
+};
+const routes = narrow ? ROUTES_N : ROUTES_W;
+const proj = routes.map((rt) => rt.pts.map((q) => P(q[0], hg(q[0], q[1]) + 0.02, q[1])));
+const nodes = routes.map((rt, i) => {
+const pts = proj[i], p = pts[pts.length - 1];
+return { i, pts, p };
+}).filter((o) => o.p);
+let zmin = Infinity, zmax = -Infinity;
+nodes.forEach((o) => { zmin = Math.min(zmin, o.p[2]); zmax = Math.max(zmax, o.p[2]); });
+nodes.forEach((o) => { o.k = zmax > zmin ? (zmax - o.p[2]) / (zmax - zmin) : 1; });
+const poly = (pts, a, b) => {
+ctx.beginPath(); let started = false;
+for (let k = Math.max(0, a); k <= Math.min(pts.length - 1, b); k++) {
+const p = pts[k]; if (!p) { started = false; continue; }
+if (!started) { ctx.moveTo(p[0], p[1]); started = true; } else ctx.lineTo(p[0], p[1]);
+}
+ctx.stroke();
+};
+const at = (pts, h) => {
+const k = Math.floor(h), f = h - k, a = pts[k], b = pts[Math.min(pts.length - 1, k + 1)];
+if (!a || !b) return a || b;
+return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+};
+if (WR > 0.4) {
+ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+const ring = new Path2D(); let pen = false;
+for (let k = 0; k <= 160; k++) {
+const a = k / 160 * Math.PI * 2, x = Math.cos(a) * WR, z = Math.sin(a) * WR;
+if (Math.abs(x) > 15 || Math.abs(z) > 15) { pen = false; continue; }
+const q = P(x, hg(x, z) + 0.03, z);
+if (!q) { pen = false; continue; }
+if (!pen) { ring.moveTo(q[0], q[1]); pen = true; } else ring.lineTo(q[0], q[1]);
+}
+const ra = Math.max(0, Math.min(1, (WR - 3.5) / 2.5)) * wfade;
+ctx.strokeStyle = 'rgba(255,255,255,' + (0.04 * ra).toFixed(3) + ')'; ctx.lineWidth = 6; ctx.stroke(ring);
+ctx.strokeStyle = 'rgba(255,255,255,' + (0.28 * ra).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.stroke(ring);
+}
+nodes.forEach((o) => {
+const ph = (t * 0.24 + o.i / routes.length * 1.7) % 1;
+o.ph = ph;
+if (ph >= 0.72) return;
+const pts = o.pts, n = pts.length - 1;
+const lit = Math.pow(Math.sin(Math.PI * ph / 0.72), 0.6);
+ctx.lineCap = 'round';
+ctx.strokeStyle = 'rgba(255,255,255,' + (0.14 * lit).toFixed(3) + ')'; ctx.lineWidth = 1.3;
+poly(pts, 0, n);
+let s = -1, dirn = 1;
+if (ph < 0.3) s = ph / 0.3; else if (ph >= 0.42) { s = 1 - (ph - 0.42) / 0.3; dirn = -1; }
+if (s < 0) return;
+const h = s * n, TL = 9;
+for (let j = 0; j < TL; j++) {
+const a = h - dirn * j, b = h - dirn * (j + 1);
+const lo = Math.max(0, Math.min(a, b)), hi = Math.min(n, Math.max(a, b));
+if (hi <= lo) continue;
+const pa = at(pts, lo), pb = at(pts, hi);
+if (!pa || !pb) continue;
+const al = (1 - j / TL);
+ctx.strokeStyle = 'rgba(255,255,255,' + (0.8 * al).toFixed(3) + ')'; ctx.lineWidth = 1 + 1.1 * al;
+ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
+}
+const hp2 = at(pts, h);
+if (hp2) { glow(hp2, 12, 0.4); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(hp2[0], hp2[1], 2.6, 0, Math.PI * 2); ctx.fill(); }
+});
+const callouts = [];
+nodes.forEach((o) => {
+const p = o.p;
+const lp = routes[o.i].pts[routes[o.i].pts.length - 1], wn = wv(lp[0], lp[1]);
+if (wn > 0.05) { glow(p, 16, 0.35 * wn); ctx.strokeStyle = 'rgba(255,255,255,' + (0.35 * wn).toFixed(3) + ')'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(p[0], p[1], 9 + 4 * wn, 0, Math.PI * 2); ctx.stroke(); }
+if (o.ph >= 0.26 && o.ph < 0.5) {
+const q = (o.ph - 0.26) / 0.24;
+glow(p, 22, 0.35 * (1 - q));
+ctx.strokeStyle = 'rgba(255,255,255,' + (0.8 * (1 - q)).toFixed(3) + ')'; ctx.lineWidth = 1.2;
+ctx.beginPath(); ctx.arc(p[0], p[1], 6 + 22 * q, 0, Math.PI * 2); ctx.stroke();
+}
+ctx.fillStyle = 'rgba(255,255,255,' + (0.45 + 0.55 * o.k).toFixed(3) + ')';
+ctx.beginPath(); ctx.arc(p[0], p[1], 2.5 + 2 * o.k, 0, Math.PI * 2); ctx.fill();
+ctx.strokeStyle = 'rgba(255,255,255,' + (0.15 + 0.35 * o.k).toFixed(3) + ')'; ctx.lineWidth = 1;
+ctx.beginPath(); ctx.arc(p[0], p[1], 6 + 4 * o.k, 0, Math.PI * 2); ctx.stroke();
+const lb = routes[o.i].label;
+if (lb && W >= 760) callouts.push({ lb, p, hot: o.ph >= 0.26 && o.ph < 0.5 ? Math.max(0, 1 - Math.abs((o.ph - 0.38) / 0.12)) : 0 });
+});
+if (callouts.length) {
+callouts.sort((m, n) => m.p[0] - n.p[0]);
+ctx.font = '500 11px "JetBrains Mono", monospace';
+if ('letterSpacing' in ctx) ctx.letterSpacing = '1.3px';
+ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+const colR = W - 44, gap = Math.max(46, H * 0.07), y0 = H * 0.33;
+callouts.forEach((c, k) => {
+const txt = c.lb.toUpperCase(), tw = ctx.measureText(txt).width;
+const ly = y0 + k * gap, lx = colR - tw, ex = lx - 14;
+const al = 0.22 + 0.5 * c.hot;
+ctx.strokeStyle = 'rgba(255,255,255,' + al.toFixed(3) + ')'; ctx.lineWidth = 1;
+ctx.beginPath(); ctx.moveTo(c.p[0], c.p[1] - 8); ctx.lineTo(c.p[0], ly); ctx.lineTo(ex, ly); ctx.stroke();
+ctx.fillStyle = 'rgba(255,255,255,' + (0.5 + 0.5 * c.hot).toFixed(3) + ')';
+ctx.beginPath(); ctx.arc(ex, ly, 2, 0, Math.PI * 2); ctx.fill();
+ctx.fillStyle = 'rgba(255,255,255,' + (0.72 + 0.28 * c.hot).toFixed(3) + ')';
+ctx.fillText(txt, lx, ly + 0.5);
+});
+if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+}
+const hp = P(0, hg(0, 0) + 0.02, 0);
+if (hp) {
+const pulse = Math.min(1, wph * 3);
+ctx.strokeStyle = 'rgba(255,255,255,' + (0.8 * (1 - pulse)).toFixed(3) + ')';
+ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(hp[0], hp[1], 10 + pulse * 26, 0, Math.PI * 2); ctx.stroke();
+glow(hp, 40, 0.5);
+ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(hp[0], hp[1], 7, 0, Math.PI * 2); ctx.fill();
+ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+ctx.font = '600 ' + (narrow ? 14 : 17) + 'px Inter, system-ui, sans-serif';
+if ('letterSpacing' in ctx) ctx.letterSpacing = (narrow ? 0.6 : 0.8) + 'px';
+ctx.fillStyle = '#ffffff'; ctx.fillText('FILL TRACER', hp[0], hp[1] - 30);
+if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+}
+};
+size();
+if (reduce) { frame(9); return; }
+const t0 = performance.now();
+const loop = (now) => {
+this.raf = requestAnimationFrame(loop);
+const rb = cv.getBoundingClientRect();
+if (document.hidden || rb.bottom < 0 || rb.top > (window.innerHeight || 800)) return;
+frame((now - t0) / 1000 * 0.7 + 9);
+};
+this.raf = requestAnimationFrame(loop);
+}
+boot3() {
+const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const loop = (now) => {
+this.raf3 = requestAnimationFrame(loop);
+const vh = window.innerHeight || 800, se = document.scrollingElement || document.documentElement;
+const atEnd = se.scrollTop + vh >= se.scrollHeight - 4;
+document.querySelectorAll('h2[data-tf]').forEach((h) => {
+const r = h.getBoundingClientRect();
+if (!reduce && (r.bottom < -100 || r.top > vh + 100)) { if (r.top > vh + 100) h.__p = 0; h.__t = 0; return; }
+const words = h.querySelectorAll('.tfw'), n = words.length;
+if (!n) return;
+const target = reduce || atEnd ? 1 : Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.16)));
+const dt = h.__t ? Math.min(0.1, (now - h.__t) / 1000) : 0; h.__t = now;
+const step = dt * 8 / (n + 4);
+let p = h.__p || 0;
+p += Math.max(-step * 2, Math.min(step, target - p));
+if (reduce) p = 1;
+h.__p = p;
+const dark = h.dataset.tf === 'dark';
+const a = dark ? [196, 196, 204] : [70, 70, 74], b = dark ? [0, 0, 0] : [255, 255, 255];
+words.forEach((w, i) => {
+const k = Math.max(0, Math.min(1, (p * (n + 4) - i) / 3));
+const c = 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * k) + ',' + Math.round(a[1] + (b[1] - a[1]) * k) + ',' + Math.round(a[2] + (b[2] - a[2]) * k) + ')';
+if (w.__c !== c) { w.__c = c; w.style.color = c; }
+});
+});
+};
+this.raf3 = requestAnimationFrame(loop);
+}
+boot2() {
+const vis = this.vis, demo = this.demo;
+if (!vis || !demo) { this.raf2 = requestAnimationFrame(() => this.boot2()); return; }
+const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let last = -1;
+const prog = () => {
+const vh = window.innerHeight || 800;
+const r = vis.getBoundingClientRect();
+return (vh * 0.8 - r.top) / (vh * 0.4 + r.height * 0.3);
+};
+let fillP = 0, fillT = 0;
+const fill = (all, now) => {
+const words = vis.querySelectorAll('.fw');
+const n = words.length;
+if (!n) return 1;
+const vh = window.innerHeight || 800, vr = vis.getBoundingClientRect(), dmr = demo.getBoundingClientRect();
+const side = dmr.left > vr.right - 2 && dmr.top < vr.bottom;
+const r0 = words[0].getBoundingClientRect(), r1 = words[n - 1].getBoundingClientRect();
+const y1 = vh * (side ? 0.86 : 0.72);
+const span = Math.max(200, r1.bottom - r0.top) + vh * 0.28;
+const target = all ? 1 : Math.max(0, Math.min(1, (y1 - r0.top) / span));
+const dt = fillT ? Math.min(0.1, (now - fillT) / 1000) : 0; fillT = now;
+const step = dt * 8 / (n + 4);
+fillP += Math.max(-step * 2, Math.min(step, target - fillP));
+if (all) fillP = 1;
+const pr = fillP;
+let lastK = 1;
+words.forEach((w, i) => {
+const k = Math.max(0, Math.min(1, (pr * (n + 4) - i) / 3));
+lastK = k;
+const to = w.dataset.pink ? [255, 46, 147] : [255, 255, 255];
+const c = 'rgb(' + Math.round(70 + (to[0] - 70) * k) + ',' + Math.round(70 + (to[1] - 70) * k) + ',' + Math.round(74 + (to[2] - 74) * k) + ')';
+if (w.__c !== c) { w.__c = c; w.style.color = c; }
+});
+return lastK;
+};
+const TXT = {"A1": "Hey, my 50K eval got closed yesterday for the daily loss limit but I had a stop in at -$900!! Why didn’t it fill? This wasn’t my fault, I want a reset.", "A2": "Sorry to hear that! Our daily loss limit is $1,100 per day. You can read the full rules in our FAQ: “Daily loss rules”. Is there anything else I can help with?", "A3": "That doesn’t answer my question. Why didn’t my stop fill??", "A4": "Sorry, I can’t help with that. I’ve opened a ticket for our support team. Expected reply: 24–48 hours.", "B2": "I’ve checked your account. Your trading platform’s order log shows you moved your stop closer at 14:28, then cancelled it from the order panel at 14:30:12, two minutes before the loss. Rithmic received that cancel and your connection stayed up all session, so nothing failed on their side. Under Rule 4.2 this isn’t eligible for a reset, and I’ve attached the full order timeline. If you didn’t make that cancel, reply here and I’ll pass it straight to the team."};
+const qc = new Map();
+const q = (k) => { let e = qc.get(k); if (!e || !e.isConnected) { e = demo.querySelector('[data-k="' + k + '"]'); qc.set(k, e); } return e; };
+const ss = (e, pr, v) => { v = String(v); const c = e.__s || (e.__s = {}); if (c[pr] !== v) { c[pr] = v; e.style[pr] = v; } };
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const show = (k, v, gap) => {
+const e = q(k); if (!e) return;
+v = ease(v);
+ss(e, 'overflow', 'hidden'); ss(e, 'flexShrink', '0');
+ss(e, 'opacity', v.toFixed(3));
+ss(e, 'maxHeight', v >= 1 ? 'none' : v <= 0 ? '0px' : (v * e.scrollHeight).toFixed(1) + 'px');
+ss(e, 'marginTop', (v * (gap || 0)).toFixed(1) + 'px');
+};
+const type = (k, txt, t, a, b) => {
+const n = Math.round(txt.length * clamp((t - a) / (b - a)));
+const e = q(k); if (e && e.textContent.length !== n) e.textContent = txt.slice(0, n);
+const cur = q(k.slice(0, -1) + 'k'); if (cur) ss(cur, 'opacity', t < b + 0.3 && Math.floor(t * 2.5) % 2 === 0 ? 1 : 0);
+};
+const spin = (k, t, st, dur) => {
+const ic = q(k + 'i'), ck = q(k + 'ic');
+const done = t > st + dur, col = ic ? ic.dataset.col : '#ffffff';
+if (ic) { ss(ic, 'background', done ? col : 'transparent'); ss(ic, 'borderColor', done ? col : '#3F3F46'); ss(ic, 'borderTopColor', col); ss(ic, 'transform', done ? 'none' : 'rotate(' + ((t * 420) % 360).toFixed(0) + 'deg)'); }
+if (ck) ss(ck, 'opacity', done ? 1 : 0);
+show(k + 'd', (t - st - dur) / 0.4, 0);
+const ln = q(k + 'l'); if (ln) ss(ln, 'height', (ease((t - st - dur) / 0.5) * 100).toFixed(1) + '%');
+return done;
+};
+const LA = 28.8, LB = 37, TOT = LA + LB, SPD = 1.25;
+const SRC = ['crm', 'platform', 'rithmic', 'rithmic', 'rules'];
+const sceneA = (t) => {
+show('a1', (t - 0.3) / 0.5, 0); type('a1t', TXT.A1, t, 0.6, 5.6);
+show('af', (t - 6.2) / 0.5, 14); show('afs', (t - 6.2) / 0.4, 0); spin('afs', t, 6.4, 1.6);
+show('a2', (t - 8.8) / 0.5, 14); type('a2t', TXT.A2, t, 9.0, 13.0);
+show('a3', (t - 14.0) / 0.5, 14); type('a3t', TXT.A3, t, 14.2, 16.4);
+show('a4', (t - 17.2) / 0.5, 14); type('a4t', TXT.A4, t, 17.4, 20.4);
+show('ax', (t - 21.2) / 0.6, 16);
+show('ac', (t - 22.4) / 0.5, 14);
+const cs = 22.8, ce = LA - 0.8, cp = clamp((t - cs) / (ce - cs));
+const acr = q('acr'), acn = q('acn');
+if (acr) ss(acr, 'background', 'conic-gradient(#000000 ' + (cp * 360).toFixed(1) + 'deg, #E4E4E7 0deg)');
+if (acn) { const nn = String(Math.max(1, Math.ceil((1 - cp) * 3))); if (acn.textContent !== nn) acn.textContent = nn; }
+};
+const sceneB = (t) => {
+show('b1', (t - 0.3) / 0.5, 0); type('b1t', TXT.A1, t, 0.6, 4.6);
+show('bw', (t - 5.2) / 0.5, 16);
+let act = null;
+for (let n = 0; n < 5; n++) {
+const st = 5.8 + n * 2.4;
+show('k' + n, (t - st) / 0.4, n ? 6 : 2);
+const done = spin('k' + n, t, st, 1.5);
+if (t > st && !done) act = SRC[n];
+}
+['crm', 'platform', 'rithmic', 'rules'].forEach((k) => {
+const e = q('n' + k); if (!e) return;
+const on = act === k;
+ss(e, 'borderColor', on ? '#F5B84B' : '#27272A'); ss(e, 'color', on ? '#ffffff' : '#A1A1AA'); ss(e, 'boxShadow', on ? '0 0 14px rgba(245,184,75,0.35)' : 'none');
+});
+const wl = q('bwl'); if (wl) wl.textContent = t > 17.3 ? 'CHECKED 4 SYSTEMS · 5 LOOKUPS · 11s' : 'DIAGNOSING, LIKE YOUR BEST AGENT WOULD…';
+show('bv', (t - 17.5) / 0.4, 12);
+show('b2', (t - 18.3) / 0.5, 16); type('b2t', TXT.B2, t, 18.6, 28.6);
+show('br', (t - 29.4) / 0.6, 14);
+};
+const render = (T) => {
+const tt = ((T % TOT) + TOT) % TOT;
+const inA = tt < LA;
+const A = q('A'), B = q('B');
+if (A) ss(A, 'display', inA ? 'flex' : 'none');
+if (B) ss(B, 'display', inA ? 'none' : 'flex');
+const lt = inA ? tt : tt - LA, L = inA ? LA : LB;
+const sc = inA ? A : B;
+if (sc) ss(sc, 'opacity', (lt > L - 0.8 ? clamp((L - lt) / 0.8) : clamp(lt / 0.4)).toFixed(3));
+if (inA) sceneA(lt); else sceneB(lt);
+const tA = q('tA'), tB = q('tB'), pA = q('pA'), pB = q('pB');
+if (tA) ss(tA, 'color', inA ? '#ffffff' : '#71717A');
+if (tB) ss(tB, 'color', inA ? '#71717A' : '#ffffff');
+if (pA) { ss(pA, 'width', (inA ? clamp(lt / LA) * 100 : 100).toFixed(1) + '%'); ss(pA, 'background', inA ? '#F87171' : '#3F3F46'); }
+if (pB) { ss(pB, 'width', (inA ? 0 : clamp(lt / LB) * 100).toFixed(1) + '%'); ss(pB, 'background', '#F5B84B'); }
+if (sc) { const max = sc.scrollHeight - sc.clientHeight; const tgt = max > 0 ? max : 0; if (Math.abs(sc.scrollTop - tgt) > 0.5) sc.scrollTop = tgt; }
+};
+let t0 = null, off = 0;
+demo.addEventListener('click', (e) => {
+const b = e.target.closest ? e.target.closest('[data-tab]') : null;
+if (!b) return;
+const now = performance.now();
+if (t0 === null || now < t0) t0 = now;
+off = (b.dataset.tab === 'A' ? 0 : LA + 0.01) - (now - t0) / 1000 * SPD;
+});
+let lastT = -1;
+const draw = (T) => { if (T !== lastT) { lastT = T; render(T); } };
+const loop = (now) => {
+this.raf2 = requestAnimationFrame(loop);
+const vh0 = window.innerHeight || 800, sr = vis.parentElement.getBoundingClientRect();
+if (sr.bottom < -200 || sr.top > vh0 + 200) { if (sr.top > vh0 + 200) { t0 = null; off = 0; fillP = 0; } fillT = 0; return; }
+let p = prog();
+p = reduce ? 1 : Math.max(0, Math.min(1, p));
+const fdone = fill(reduce, now);
+if (reduce) draw(LA + LB - 2);
+else if (p <= 0) { t0 = null; off = 0; draw(0.01); }
+else {
+if (t0 === null) {
+const dr = demo.getBoundingClientRect(), vh = window.innerHeight || 800;
+if (fdone >= 1 && dr.top < vh * 0.85 && dr.bottom > vh * 0.25) t0 = now + 700;
+}
+draw(t0 === null || now < t0 ? 0.01 : (now - t0) / 1000 * SPD + off);
+}
+};
+this.raf2 = requestAnimationFrame(loop);
+}
+renderVals() {
+const chain = (xs) => xs.map((s, i) => ({ s, more: i < xs.length - 1 }));
+return {
+setCv: this.setCv,
+setDemo: this.setDemo,
+setVis: this.setVis,
+steps: [
+{ n: '01', h: 'Book a call', d: 'Tell us how your support runs today: your CRM, your trading platform and where tickets get stuck.', line: '#ffffff' },
+{ n: '02', h: 'See the full demo, free', d: 'We walk you through FILL TRACER solving real trader questions end to end, from first message to final answer.', line: '#ffffff' },
+{ n: '03', h: 'We build it for your firm', d: 'If you go ahead, we connect your systems, load your rules and put it live on your site. Your team keeps working as it does now.', line: '#ffffff' }
+],
+faq: [
+{ q: 'What happens on the call?', a: 'We ask how your support works today, then show you a full demo of FILL TRACER diagnosing trader issues across the CRM, the trading platform and Rithmic.' },
+{ q: 'Is the demo really free?', a: 'Yes. The call and the demo cost nothing, and there is no obligation to go ahead.' },
+{ q: 'What do beta firms get?', a: 'Because we’re still in beta, firms that join now get the full build-out free and 50% off the monthly cost. Places are limited.' },
+{ q: 'Can FILL TRACER change anything on an account?', a: 'No. Its access is read-only. It can never place, change or close orders, or move money.' },
+{ q: 'Does it replace our support team?', a: 'No. It takes the repetitive account checks off them. Your team still owns refunds, exceptions and anything sensitive, and gets those cases already investigated.' },
+{ q: 'We already have a chatbot. Why switch?', a: 'Your current bot answers from the FAQ and hands everything else to a person. FILL TRACER checks the account itself, so far fewer tickets reach your team.' }
+]
+};
+}
+}
+const c=new Component({});
+c.setCv(document.getElementById('ft-cv'));
+c.setVis(document.getElementById('ft-vis'));
+c.setDemo(document.getElementById('ft-demo'));
+c.componentDidMount();
+})();
+</script>
+</body>
+</html>
